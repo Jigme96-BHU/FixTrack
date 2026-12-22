@@ -8,15 +8,49 @@ class Job:
         self.status = "Done"
 
 
-job_1 = Job("Fixing the chair", "115")
-job_2 = Job("Fix the toilet", "98")
+def add_job(jobs, title, room):
+    job = Job(title, room)
+    jobs.append(job)
+    return job
 
-job_2.mark_done()
+
+def find_open_jobs(jobs):
+    open_jobs = []
+
+    for job in jobs:
+        if job.status == "Open":
+            open_jobs.append(job)
+    return open_jobs
+
+
+def find_jobs_by_room(jobs, room):
+    matches = []
+
+    for job in jobs:
+        if job.room == room:
+            matches.append(job)
+    return matches
+
 
 jobs = []
 
-jobs.append(job_1)
-jobs.append(job_2)
+add_job(jobs, "Fixing the chair", "115")
+toilet_job = add_job(jobs, "Fix the toilet", "98")
+add_job(jobs, "New Pendant allocation", "112")
+
+toilet_job.mark_done()
+
+open_jobs = find_open_jobs(jobs)
+
+room_98 = find_jobs_by_room(jobs, "98")
 
 for job in jobs:
+    print(job.title, job.room, job.status)
+
+print("=================================")
+for job in open_jobs:
+    print(job.title, job.room, job.status)
+
+print("=================================")
+for job in room_98:
     print(job.title, job.room, job.status)
